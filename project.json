@@ -1,0 +1,23 @@
+{
+  "overview": "A full-featured business dashboard to track revenue, manage users, and monitor key business metrics day to day. Includes secure login, revenue trend charts, a user management table with add/edit/delete, and daily health KPIs.",
+  "features": [
+    "Revenue tracking with daily/weekly/monthly totals",
+    "30-day revenue trend chart",
+    "Top transactions list",
+    "User management table with search, filter, add, edit, delete",
+    "Business health KPIs: active users, churn rate, growth indicators",
+    "Date range selector for metric snapshots",
+    "Internet Identity authentication",
+    "Responsive sidebar navigation"
+  ],
+  "category": "productivity",
+  "tags": [
+    "dashboard",
+    "revenue",
+    "user-management",
+    "business",
+    "analytics",
+    "admin"
+  ],
+  "last_updated": "2026-04-08T18:23:03.467Z"
+}

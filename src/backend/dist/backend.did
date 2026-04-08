@@ -1,0 +1,72 @@
+type UserStatus = 
+ variant {
+   active;
+   inactive;
+ };
+type UserId = nat;
+type User = 
+ record {
+   email: text;
+   id: UserId;
+   joinDate: Timestamp;
+   lastLogin: opt Timestamp;
+   name: text;
+   status: UserStatus;
+ };
+type Timestamp = int;
+type RevenueSummary = 
+ record {
+   thisMonth: nat;
+   thisWeek: nat;
+   today: nat;
+ };
+type RevenueId = nat;
+type RevenueEntry = 
+ record {
+   amount: nat;
+   customerName: text;
+   date: Timestamp;
+   id: RevenueId;
+ };
+type PaginatedUsers = 
+ record {
+   limit: nat;
+   offset: nat;
+   total: nat;
+   users: vec User;
+ };
+type DailyTotal = 
+ record {
+   date: Timestamp;
+   total: nat;
+ };
+type DailyAcquisition = 
+ record {
+   date: int;
+   newUsers: nat;
+ };
+type BusinessMetrics = 
+ record {
+   activeUsers: nat;
+   averageOrderValue: nat;
+   churnRate: float64;
+   newUsersThisWeek: nat;
+   totalUsers: nat;
+   userAcquisitionTrend: vec DailyAcquisition;
+ };
+service : {
+  addRevenueEntry: (customerName: text, amount: nat, date: int) ->
+   (RevenueEntry);
+  createUser: (name: text, email: text) -> (User);
+  deleteUser: (id: UserId) -> (bool);
+  getBusinessMetrics: () -> (BusinessMetrics) query;
+  getDailyRevenueTotals: () -> (vec DailyTotal) query;
+  getRevenueSummary: () -> (RevenueSummary) query;
+  getTopTransactions: () -> (vec RevenueEntry) query;
+  getUser: (id: UserId) -> (opt User) query;
+  listUsers: (offset: nat, limit: nat, filterStatus: opt UserStatus, search:
+   opt text) -> (PaginatedUsers) query;
+  recordUserLogin: (id: UserId) -> (bool);
+  updateUser: (id: UserId, name: text, email: text, status: UserStatus) ->
+   (bool);
+}

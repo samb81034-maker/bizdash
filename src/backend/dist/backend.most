@@ -1,0 +1,43 @@
+// Version: 1.0.0
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type RevenueEntry__442644438 =
+  {
+    amount : Nat;
+    customerName : Text;
+    date : Timestamp__301639476;
+    id : RevenueId__443346725
+  };
+type RevenueId__443346725 = Nat;
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Nat;
+type UserStatus__357598751 = {#active; #inactive};
+type User__98118558 =
+  {
+    email : Text;
+    id : UserId__158757552;
+    joinDate : Timestamp__301639476;
+    lastLogin : ?Timestamp__301639476;
+    name : Text;
+    status : UserStatus__357598751
+  };
+actor {
+  stable BASE_TS : Int;
+  stable DAY_NS : Int;
+  stable nextRevenueId : {var value : Nat};
+  stable nextUserId : {var value : Nat};
+  stable revenueEntries :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?RevenueEntry__442644438]];
+      var elementIndex : Nat__490723111
+    };
+  stable sampleRevenue : [(Text, Nat, Int)];
+  stable sampleUsers : [(Text, Text, UserStatus__357598751, Int, ?Int)];
+  stable users :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?User__98118558]];
+      var elementIndex : Nat__490723111
+    }
+};
